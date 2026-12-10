@@ -16,7 +16,7 @@ export const profile = {
 
 export const stats = [
   { value: '2+', label: 'Years experience' },
-  { value: '9', label: 'Live projects' },
+  { value: '10', label: 'Live projects' },
   { value: '19', label: 'GitHub repos' },
 ];
 
@@ -105,6 +105,46 @@ export const work = [
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Fetch API', 'PHP JSON APIs'],
     image: '/projects/trw.webp',
     live: 'https://thirdrockwealth.com/',
+  },
+];
+
+export const freelance = [
+  {
+    id: 'mindsoft',
+    title: 'Mindsoft Tech Solutions',
+    client: 'Mindsoft Tech Solutions · Pune',
+    role: 'Freelance Web Developer',
+    period: '2026',
+    tagline: 'IT services company website',
+    description:
+      'A responsive company website for a remote-first IT services company: 16 service pages, portfolio, blog, a careers job board with online applications, and quote and contact forms that email the team.',
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Zod', 'Brevo API', 'Vercel'],
+    image: '/projects/mindsoft.webp',
+    live: 'https://www.mindsofttechsolution.com/',
+    code: 'https://github.com/Gathekar98/Mindsoft',
+    points: [
+      'Designed and built the full site with the Next.js App Router, React and TypeScript, styled with Tailwind CSS and responsive from mobile to desktop.',
+      'Built 16 service pages plus work, industries, process, technologies, FAQ, blog and legal pages, all edited from simple content files with no database or admin panel.',
+      'Created a careers job board with quick filters, role pages and online applications that email the resume to HR and send the candidate a confirmation.',
+      'Built quote and contact forms that notify the company and confirm to the visitor through the Brevo email API.',
+      'Protected forms with server-side Zod validation, a honeypot field, rate limiting, HTML escaping and resume file-type checks.',
+      'Added SEO metadata, structured data, a sitemap and robots rules, and deployed on Vercel (Mumbai region) with a custom domain.',
+    ],
+    modules: [
+      'Home',
+      'Services (16)',
+      'Work & case studies',
+      'Industries',
+      'Process',
+      'Technologies',
+      'Careers & internships',
+      'Job applications',
+      'Blog',
+      'Quote form',
+      'Contact form',
+      'FAQs',
+      'WhatsApp chat',
+    ],
   },
 ];
 
@@ -201,7 +241,7 @@ export const filters = ['All', 'Full-stack', 'Fintech', 'Mobile', 'Frontend'];
 export const skills = [
   {
     group: 'Frontend',
-    items: ['React.js', 'JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3', 'Sass/SCSS', 'Bootstrap', 'Tailwind', 'jQuery'],
+    items: ['React.js', 'Next.js', 'JavaScript (ES6+)', 'TypeScript', 'HTML5', 'CSS3', 'Sass/SCSS', 'Bootstrap', 'Tailwind', 'jQuery'],
   },
   {
     group: 'State & data',

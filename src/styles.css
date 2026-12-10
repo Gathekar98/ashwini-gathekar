@@ -645,6 +645,22 @@ svg {
   color: var(--lime);
 }
 
+/* Freelancing */
+.freelance__details {
+  margin-top: 24px;
+}
+
+.freelance__details .job__points {
+  margin-top: 16px;
+}
+
+.freelance__label {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--violet);
+  margin-bottom: 10px;
+}
+
 /* Chips */
 .chips {
   display: flex;
@@ -808,6 +824,11 @@ svg {
 .badge--violet {
   background: var(--violet);
   color: #1e1240;
+}
+
+.badge--cyan {
+  background: #22d3ee;
+  color: #062a33;
 }
 
 .project h3 {

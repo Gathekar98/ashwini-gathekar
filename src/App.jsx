@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { profile, stats, experience, work, projects, filters, skills, education } from './data.js';
+import { profile, stats, experience, work, freelance, projects, filters, skills, education } from './data.js';
 
 const Icon = {
   github: (
@@ -43,6 +43,7 @@ const Icon = {
 const navLinks = [
   ['About', '#about'],
   ['Experience', '#experience'],
+  ['Freelance', '#freelance'],
   ['Projects', '#projects'],
   ['Skills', '#skills'],
   ['Contact', '#contact'],
@@ -275,8 +276,13 @@ function ProjectCard({ p }) {
       </a>
       <div className="project__body">
         <p className="project__tag">
-          {p.featured && <span className="badge">Featured</span>}
-          {p.company ? (
+          {p.featured && !p.hideFeaturedBadge && <span className="badge">Featured</span>}
+          {p.client ? (
+            <>
+              <span className="badge badge--cyan">Freelance</span>
+              {p.client}
+            </>
+          ) : p.company ? (
             <>
               <span className="badge badge--violet">Professional</span>
               {p.company}
@@ -297,7 +303,7 @@ function ProjectCard({ p }) {
         </div>
         <div className="project__links">
           <a href={p.live} target="_blank" rel="noreferrer" className="btn btn--small btn--primary">
-            {p.company ? 'Visit live site' : 'Live demo'} {Icon.external}
+            {p.company || p.client ? 'Visit live site' : 'Live demo'} {Icon.external}
           </a>
           {p.code && (
             <a href={p.code} target="_blank" rel="noreferrer" className="btn btn--small btn--ghost">
@@ -310,6 +316,49 @@ function ProjectCard({ p }) {
   );
 }
 
+function Freelance() {
+  return (
+    <section className="section" id="freelance">
+      <div className="container">
+        <SectionHead
+          index="03"
+          title="Freelancing"
+          sub="Client work I take on independently, from design and build to deployment."
+        />
+        {freelance.map((p) => (
+          <div className="freelance" key={p.id}>
+            <div className="projects">
+              <ProjectCard p={{ ...p, featured: true, hideFeaturedBadge: true }} />
+            </div>
+            <article className="job freelance__details reveal">
+              <div className="job__side">
+                <p className="job__period">{p.period}</p>
+                <p className="job__loc">{p.role}</p>
+              </div>
+              <div className="job__main">
+                <h3>What I delivered</h3>
+                <ul className="job__points">
+                  {p.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                <p className="freelance__label">Pages & features</p>
+                <div className="chips">
+                  {p.modules.map((m) => (
+                    <span className="chip chip--violet" key={m}>
+                      {m}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Projects() {
   const [filter, setFilter] = useState('All');
   const shown = filter === 'All' ? projects : projects.filter((p) => p.category.includes(filter));
@@ -317,7 +366,7 @@ function Projects() {
   return (
     <section className="section" id="projects">
       <div className="container">
-        <SectionHead index="03" title="Selected projects" sub="Production work from my job, plus things I've built on my own." />
+        <SectionHead index="04" title="Selected projects" sub="Production work from my job, plus things I've built on my own." />
 
         <div className="subhead reveal">
           <h3>Professional work</h3>
@@ -361,7 +410,7 @@ function Skills() {
   return (
     <section className="section" id="skills">
       <div className="container">
-        <SectionHead index="04" title="Skills & tools" />
+        <SectionHead index="05" title="Skills & tools" />
         <div className="skills">
           {skills.map((g) => (
             <div className="skill-group reveal" key={g.group}>
@@ -387,7 +436,7 @@ function Contact() {
       <div className="container">
         <div className="contact reveal">
           <p className="section-head__index">
-            05 <span>//</span>
+            06 <span>//</span>
           </p>
           <h2>
             Let's build something <span className="accent">great</span> together.
@@ -422,6 +471,7 @@ export default function App() {
         <Hero />
         <About />
         <Experience />
+        <Freelance />
         <Projects />
         <Skills />
         <Contact />
