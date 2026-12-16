@@ -559,6 +559,10 @@ svg {
   background: var(--bg-2);
 }
 
+.job + .job {
+  margin-top: 24px;
+}
+
 .job__period {
   font-family: var(--mono);
   color: var(--lime);
@@ -645,20 +649,8 @@ svg {
   color: var(--lime);
 }
 
-/* Freelancing */
-.freelance__details {
-  margin-top: 24px;
-}
-
-.freelance__details .job__points {
-  margin-top: 16px;
-}
-
-.freelance__label {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--violet);
-  margin-bottom: 10px;
+.edu__label--spaced {
+  margin-top: 14px;
 }
 
 /* Chips */
@@ -826,10 +818,6 @@ svg {
   color: #1e1240;
 }
 
-.badge--cyan {
-  background: #22d3ee;
-  color: #062a33;
-}
 
 .project h3 {
   font-size: 24px;

@@ -13,7 +13,7 @@ npm run dev
 
 All text, projects, skills and links live in `src/data.js`.
 To add a project, drop a 16:9 image (1280×720 WebP works well) into `public/projects/` and add an entry to `projects`.
-The CV served by the "Download CV" button is `public/Ashwini-Gathekar-CV.pdf`.
+The CV served by the "Download CV" button is `public/AshwiniG_resume.pdf`.
 
 ## Deploy to Vercel
 

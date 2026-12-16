@@ -5,17 +5,17 @@ export const profile = {
   email: 'ashwinigathekar2704@gmail.com',
   github: 'https://github.com/Gathekar98',
   linkedin: 'https://www.linkedin.com/in/ashwini-gathekar-85050b194/',
-  resume: '/Ashwini-Gathekar-CV.pdf',
+  resume: '/AshwiniG_resume.pdf',
   tagline:
     'I build responsive, accessible React interfaces — from fintech dashboards used by investors every day to games packaged for Android.',
   about: [
-    'Frontend developer with 2+ years of professional experience building production web apps with React, JavaScript (ES6+), TypeScript, HTML5 and CSS3.',
+    'React.js frontend developer with 3+ years of professional experience building responsive, data-driven web apps with React, JavaScript (ES6+), TypeScript, HTML5, CSS3 and SCSS.',
     'I enjoy translating Figma designs into pixel-accurate, maintainable components, and I care about the details users feel — performance, keyboard navigation, semantic HTML and Lighthouse scores.',
   ],
 };
 
 export const stats = [
-  { value: '2+', label: 'Years experience' },
+  { value: '3+', label: 'Years experience' },
   { value: '10', label: 'Live projects' },
   { value: '19', label: 'GitHub repos' },
 ];
@@ -36,7 +36,8 @@ export const experience = [
         points: [
           'Built reusable interfaces using React.js, JavaScript, TypeScript, HTML5, CSS3, SCSS, and Bootstrap.',
           'Developed conditional dashboards, screeners, listing pages, portfolio tools, reports, calculators, and customer-facing workflows.',
-          'Led frontend development of the Portfolio Verdict Report with Puppeteer PDF exports and built an auto-filled agreement workflow using PHPWord.',
+          'Integrated REST and GraphQL APIs with Axios and the Fetch API to show dynamic stock, fund and portfolio data, with loading and error states.',
+          'Led frontend development of the Portfolio Verdict Report and its landing page, including one-click PDF exports using Puppeteer.',
           'Contributed to a site-wide theme migration, responsive improvements, and React and Node.js upgrade-related changes.',
           'Improved accessibility, SEO, and production quality through ARIA, keyboard navigation, Lighthouse audits, canonical URLs, debugging, and AI-assisted testing with manual verification.',
         ],
@@ -81,6 +82,36 @@ export const experience = [
       },
     ],
   },
+  {
+    company: 'Mindsoft Tech Solutions',
+    role: 'Frontend Developer',
+    period: 'Jul 2023 — Aug 2024',
+    location: 'Pune, India',
+    projects: [
+      {
+        name: 'Mindsoft Tech Solutions Website',
+        type: 'IT services company website',
+        url: 'https://www.mindsofttechsolution.com/',
+        points: [
+          'Worked on UI development for the company website using HTML5, CSS3 and JavaScript, building responsive pages and sections.',
+          'Helped migrate the website to React.js, converting pages and forms into reusable components.',
+          'Worked on form validation and API integration for the site’s enquiry forms.',
+        ],
+        modules: ['Responsive pages', 'React.js migration', 'Reusable components', 'Form validation', 'API integration'],
+      },
+      {
+        name: 'Pharma Labs',
+        type: 'Pharmaceutical company website',
+        points: [
+          'Developed responsive pages using HTML5, CSS3, JavaScript and Bootstrap, based on Figma designs.',
+          'Built product listing and product detail sections to show the company’s product range by category.',
+          'Created contact and product enquiry forms with JavaScript validation.',
+          'Optimized images and minified CSS and JavaScript to improve page load speed, and tested the site across browsers and devices.',
+        ],
+        modules: ['Product Listing', 'Product Details', 'Enquiry Forms', 'Performance Optimization'],
+      },
+    ],
+  },
 ];
 
 export const work = [
@@ -90,8 +121,8 @@ export const work = [
     company: 'The Alchemist Ark',
     tagline: 'Wealth research and investment platform',
     description:
-      'Stock and mutual-fund research, screeners, dashboards, portfolio tools, reports and calculators. Led frontend for the Portfolio Verdict Report with Puppeteer PDF exports, and built an auto-filled agreement workflow with PHPWord.',
-    tech: ['React', 'TypeScript', 'SCSS', 'Bootstrap', 'Puppeteer', 'PHPWord'],
+      'Stock and mutual-fund research, screeners, dashboards, portfolio tools, reports and calculators, with data from REST and GraphQL APIs. Led frontend for the Portfolio Verdict Report and its one-click Puppeteer PDF exports.',
+    tech: ['React', 'TypeScript', 'GraphQL', 'SCSS', 'Bootstrap', 'Puppeteer'],
     image: '/projects/mw4me.webp',
     live: 'https://www.moneyworks4me.com/',
   },
@@ -106,45 +137,17 @@ export const work = [
     image: '/projects/trw.webp',
     live: 'https://thirdrockwealth.com/',
   },
-];
-
-export const freelance = [
   {
     id: 'mindsoft',
     title: 'Mindsoft Tech Solutions',
-    client: 'Mindsoft Tech Solutions · Pune',
-    role: 'Freelance Web Developer',
-    period: '2026',
+    company: 'Mindsoft Tech Solutions',
     tagline: 'IT services company website',
     description:
-      'A responsive company website for a remote-first IT services company: 16 service pages, portfolio, blog, a careers job board with online applications, and quote and contact forms that email the team.',
-    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS', 'Zod', 'Brevo API', 'Vercel'],
+      'Responsive company website with services, portfolio, blog, careers and lead forms. Built pages and sections, then helped migrate the site to React.js with reusable components, form validation and API integration.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'React.js'],
     image: '/projects/mindsoft.webp',
     live: 'https://www.mindsofttechsolution.com/',
-    code: 'https://github.com/Gathekar98/Mindsoft',
-    points: [
-      'Designed and built the full site with the Next.js App Router, React and TypeScript, styled with Tailwind CSS and responsive from mobile to desktop.',
-      'Built 16 service pages plus work, industries, process, technologies, FAQ, blog and legal pages, all edited from simple content files with no database or admin panel.',
-      'Created a careers job board with quick filters, role pages and online applications that email the resume to HR and send the candidate a confirmation.',
-      'Built quote and contact forms that notify the company and confirm to the visitor through the Brevo email API.',
-      'Protected forms with server-side Zod validation, a honeypot field, rate limiting, HTML escaping and resume file-type checks.',
-      'Added SEO metadata, structured data, a sitemap and robots rules, and deployed on Vercel (Mumbai region) with a custom domain.',
-    ],
-    modules: [
-      'Home',
-      'Services (16)',
-      'Work & case studies',
-      'Industries',
-      'Process',
-      'Technologies',
-      'Careers & internships',
-      'Job applications',
-      'Blog',
-      'Quote form',
-      'Contact form',
-      'FAQs',
-      'WhatsApp chat',
-    ],
+    wide: true,
   },
 ];
 
@@ -245,7 +248,7 @@ export const skills = [
   },
   {
     group: 'State & data',
-    items: ['React Hooks', 'Context API', 'Redux Toolkit', 'REST APIs', 'Axios', 'Fetch', 'Supabase'],
+    items: ['React Hooks', 'Context API', 'Redux Toolkit', 'React Router', 'REST APIs', 'GraphQL', 'Axios', 'Fetch', 'Supabase'],
   },
   {
     group: 'Quality & UX',
@@ -253,7 +256,7 @@ export const skills = [
   },
   {
     group: 'Tools',
-    items: ['Git', 'GitHub', 'Tortoise SVN', 'npm', 'Vite', 'VS Code', 'Chrome DevTools', 'Vercel'],
+    items: ['Git', 'GitHub', 'Tortoise SVN', 'npm', 'Vite', 'VS Code', 'Chrome DevTools', 'Figma', 'Adobe XD', 'GitHub Copilot', 'Vercel'],
   },
   {
     group: 'Also explored',
@@ -265,4 +268,5 @@ export const education = {
   degree: 'B.E. — Electronics & Telecommunication',
   school: 'Prof. Ram Meghe College of Engineering & Management, Amravati',
   period: '2015 — 2019',
+  certification: 'Frontend Developer (React) Certificate — HackerRank',
 };
