@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import Cursor from './Cursor.jsx';
+import Vector from './Vectors.jsx';
 import { profile, stats, experience, work, projects, filters, skills, education } from './data.js';
 
 const Icon = {
@@ -114,6 +116,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero__glow" aria-hidden="true" />
+      <Vector name="hero" />
       <div className="container hero__grid">
         <div className="hero__copy">
           <p className="eyebrow">
@@ -201,6 +204,7 @@ function SectionHead({ index, title, sub }) {
 function About() {
   return (
     <section className="section" id="about">
+      <Vector name="about" />
       <div className="container about">
         <SectionHead index="01" title="About me" />
         <div className="about__body reveal">
@@ -229,6 +233,7 @@ function About() {
 function Experience() {
   return (
     <section className="section" id="experience">
+      <Vector name="experience" />
       <div className="container">
         <SectionHead index="02" title="Experience" />
         {experience.map((job) => (
@@ -324,6 +329,7 @@ function Projects() {
 
   return (
     <section className="section" id="projects">
+      <Vector name="projects" />
       <div className="container">
         <SectionHead index="03" title="Selected projects" sub="Production work from my job, plus things I've built on my own." />
 
@@ -368,6 +374,7 @@ function Projects() {
 function Skills() {
   return (
     <section className="section" id="skills">
+      <Vector name="skills" />
       <div className="container">
         <SectionHead index="04" title="Skills & tools" />
         <div className="skills">
@@ -392,6 +399,7 @@ function Skills() {
 function Contact() {
   return (
     <section className="section" id="contact">
+      <Vector name="contact" />
       <div className="container">
         <div className="contact reveal">
           <p className="section-head__index">
@@ -425,6 +433,7 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+      <Cursor />
       <Nav />
       <main id="main">
         <Hero />

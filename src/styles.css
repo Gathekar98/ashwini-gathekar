@@ -358,7 +358,7 @@ svg {
   border-radius: var(--radius);
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(167, 139, 250, 0.08);
   overflow: hidden;
-  transform: rotate(1.5deg);
+  transform: perspective(1000px) rotate(1.5deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
 }
 
 .code-card__bar {
@@ -476,6 +476,9 @@ svg {
 
 /* Sections */
 .section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: 90px 0;
 }
 
@@ -954,6 +957,138 @@ svg {
   transform: none;
 }
 
+/* Background vectors */
+.vector {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vector svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke-width: 1.5;
+  opacity: 0.34;
+}
+
+.vector .lime {
+  stroke: var(--lime);
+}
+
+.vector .violet {
+  stroke: var(--violet);
+}
+
+.vector .node {
+  fill: var(--bg);
+}
+
+.vector .thin {
+  stroke-dasharray: 4 6;
+}
+
+.vector--hero,
+.vector--contact {
+  left: 50%;
+  width: max(100%, 1440px);
+  margin-left: calc(max(100%, 1440px) / -2);
+}
+
+.vector--hero {
+  z-index: 0;
+  bottom: 60px;
+}
+
+.vector--contact {
+  top: 50%;
+  aspect-ratio: 1440 / 460;
+  margin-top: calc(max(100%, 1440px) * -0.16);
+}
+
+.vector--about {
+  width: 340px;
+  bottom: 60px;
+  left: max(24px, calc(50% - 540px));
+}
+
+.vector--experience,
+.vector--projects,
+.vector--skills {
+  top: 34px;
+  right: max(24px, calc(50% - 570px));
+  width: 440px;
+}
+
+/* Cursor light */
+.cursor-glow,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.cursor-glow {
+  z-index: -1;
+  width: 640px;
+  height: 640px;
+  margin: -320px;
+  background: radial-gradient(circle, rgba(163, 230, 53, 0.1), rgba(167, 139, 250, 0.05) 45%, transparent 68%);
+}
+
+.cursor-ring {
+  z-index: 90;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border: 1.5px solid var(--lime);
+  border-radius: 50%;
+  transition: opacity 0.4s, scale 0.25s, background-color 0.25s;
+}
+
+.cursor-ring.is-link {
+  scale: 1.6;
+  background: rgba(163, 230, 53, 0.12);
+}
+
+.has-cursor .cursor-glow {
+  opacity: 1;
+}
+
+.has-cursor .cursor-ring {
+  opacity: 0.7;
+}
+
+.project,
+.skill-group,
+.job,
+.contact {
+  position: relative;
+}
+
+.project::after,
+.skill-group::after,
+.job::after,
+.contact::after,
+.stats::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(360px circle at var(--cx, 50%) var(--cy, 50%), rgba(163, 230, 53, 0.09), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.has-cursor :is(.project, .skill-group, .job, .contact, .stats):hover::after {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -996,6 +1131,21 @@ svg {
   .code-card {
     transform: none;
     max-width: 560px;
+  }
+}
+
+@media (max-width: 960px) {
+  .vector--about {
+    display: none;
+  }
+  .vector--experience,
+  .vector--projects,
+  .vector--skills {
+    width: 260px;
+    right: -50px;
+  }
+  .vector svg {
+    opacity: 0.2;
   }
 }
 
